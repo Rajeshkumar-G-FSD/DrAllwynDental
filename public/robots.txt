@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Regenerated with the correct domain by `npm run build` (scripts/prerender.mjs).
+Sitemap: https://www.example.com/sitemap.xml

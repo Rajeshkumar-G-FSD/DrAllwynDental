@@ -1,0 +1,130 @@
+/**
+ * Policy pages – EDITABLE DRAFTS. These must be reviewed and approved by the
+ * clinic and a qualified legal adviser before publication. Text in [square
+ * brackets] must be completed by the clinic.
+ * Blocks: { h } | { p } | { ul: [] }
+ */
+const DRAFT_DATE = '2026-12-02';
+
+export const policies = {
+  'privacy-policy': {
+    title: 'Privacy Policy',
+    seo: 'How DR ALLWYN DENTAL collects, uses and protects personal information submitted through this website.',
+    updated: DRAFT_DATE,
+    body: [
+      { p: 'DR ALLWYN DENTAL ("the clinic", "we", "us") respects your privacy. This policy explains how we handle personal information collected through this website. It is intended to be read alongside applicable Indian law, including the Digital Personal Data Protection Act, 2023 and the rules made under it.' },
+      { h: 'Information we collect' },
+      { ul: [
+        'Information you submit in the appointment or contact forms: name, mobile number, optional email address, preferred treatment, date and time, preferred doctor and any message you choose to include.',
+        'Information you send us directly by phone, WhatsApp or email.',
+        'If you accept analytics cookies: anonymised usage information such as pages visited and device type.',
+      ] },
+      { p: 'Please do not submit detailed medical information through website forms. Your medical history will be collected securely at the clinic.' },
+      { h: 'How we use your information' },
+      { ul: ['To respond to your enquiry or appointment request', 'To contact you to confirm, reschedule or remind you about appointments', 'To improve the website (only with your consent for analytics)'] },
+      { h: 'Legal basis and consent' },
+      { p: 'We process the information you submit on the basis of your consent, which you give by ticking the consent box. You can withdraw consent at any time by contacting us.' },
+      { h: 'Sharing your information' },
+      { p: 'We do not sell your personal information. We may share it with service providers who help us operate the website or appointment system, under appropriate confidentiality obligations, or where required by law. [List any providers – e.g. hosting, form processing, messaging.]' },
+      { h: 'Data retention' },
+      { p: 'We keep enquiry information only for as long as necessary for the purpose for which it was collected, or as required by law. [Specify retention period.]' },
+      { h: 'Your rights' },
+      { p: 'Subject to applicable law, you may request access to, correction of, or erasure of your personal information, and you may raise a grievance with us. Contact: [Grievance officer name, email and phone].' },
+      { h: 'Security' },
+      { p: 'The website is served over HTTPS and we take reasonable steps to protect information. No method of transmission over the internet is completely secure.' },
+      { h: 'Changes to this policy' },
+      { p: 'We may update this policy. The latest version will always be available on this page.' },
+    ],
+  },
+  terms: {
+    title: 'Terms and Conditions',
+    seo: 'Terms and conditions for using the DR ALLWYN DENTAL website.',
+    updated: DRAFT_DATE,
+    body: [
+      { p: 'By using this website you agree to these terms. If you do not agree, please do not use the website.' },
+      { h: 'Website content' },
+      { p: 'Content on this website is for general information only and does not constitute medical or dental advice. See our Medical Disclaimer.' },
+      { h: 'Appointment requests' },
+      { p: 'Submitting an appointment request does not guarantee an appointment. All requests are subject to confirmation by the clinic.' },
+      { h: 'Treatment information and pricing' },
+      { p: 'Treatment suitability, duration and costs vary and are confirmed only after a clinical examination. Any information on the website is indicative and does not form an offer.' },
+      { h: 'Intellectual property' },
+      { p: 'The clinic name, logo and website content belong to DR ALLWYN DENTAL or are used under licence, and may not be reproduced without permission.' },
+      { h: 'Third-party links' },
+      { p: 'The website may link to third-party sites (such as Google Maps or social media). We are not responsible for their content or privacy practices.' },
+      { h: 'Limitation of liability' },
+      { p: 'To the extent permitted by law, the clinic is not liable for any loss arising from use of, or reliance on, website content. [To be reviewed by legal adviser.]' },
+      { h: 'Governing law' },
+      { p: 'These terms are governed by the laws of India. Courts at [Erode, Tamil Nadu] shall have jurisdiction. [To be confirmed.]' },
+    ],
+  },
+  'medical-disclaimer': {
+    title: 'Medical Disclaimer',
+    seo: 'Medical disclaimer for information published on the DR ALLWYN DENTAL website.',
+    updated: DRAFT_DATE,
+    body: [
+      { p: 'The information on this website is provided for general educational purposes only. It is not a substitute for professional diagnosis, advice or treatment by a qualified dentist or doctor.' },
+      { ul: [
+        'Do not ignore professional advice or delay seeking care because of something you have read on this website.',
+        'Treatment suitability, options, duration, risks and outcomes differ between individuals and can only be determined after an examination.',
+        'No treatment outcome is guaranteed.',
+        'Images on this website may be representative photography or illustrations and are not necessarily of the clinic, its staff or patients unless stated.',
+      ] },
+      { h: 'Emergencies' },
+      { p: 'If you have severe swelling, difficulty breathing or swallowing, uncontrolled bleeding, high fever or a facial injury, go to the nearest hospital emergency department or call 108 immediately.' },
+    ],
+  },
+  'cookie-policy': {
+    title: 'Cookie Policy',
+    seo: 'How the DR ALLWYN DENTAL website uses cookies and similar technologies.',
+    updated: DRAFT_DATE,
+    body: [
+      { p: 'Cookies are small files stored on your device. This website uses as few as possible.' },
+      { h: 'Essential storage' },
+      { p: 'We store your language preference and cookie choice in your browser\'s local storage so the website remembers them. These are not used for tracking.' },
+      { h: 'Analytics cookies (optional)' },
+      { p: 'If analytics is enabled, Google Analytics 4 cookies are set only after you click "Accept". They help us understand how the website is used. IP anonymisation is requested. You can decline, and the website will work normally.' },
+      { h: 'Embedded content' },
+      { p: 'The contact page may embed Google Maps, which may set its own cookies according to Google\'s policies.' },
+      { h: 'Changing your choice' },
+      { p: 'You can clear your choice at any time by clearing this site\'s data in your browser settings; the banner will then appear again.' },
+    ],
+  },
+  accessibility: {
+    title: 'Accessibility Statement',
+    seo: 'Accessibility statement for the DR ALLWYN DENTAL website.',
+    updated: DRAFT_DATE,
+    body: [
+      { p: 'We want everyone to be able to use this website. We aim to meet the Web Content Accessibility Guidelines (WCAG) 2.1 at level AA.' },
+      { h: 'What we have done' },
+      { ul: [
+        'Semantic headings and landmarks for screen readers',
+        'Keyboard navigation with visible focus indicators and a skip-to-content link',
+        'Text alternatives for meaningful images',
+        'Colour contrast designed to meet AA guidelines',
+        'Respect for "reduce motion" settings – animations are minimised',
+        'Content available in English and Tamil',
+      ] },
+      { h: 'Known limitations' },
+      { p: 'Some detailed clinical content is currently available in English only while Tamil translations are reviewed. Embedded third-party content such as maps may not be fully accessible.' },
+      { h: 'Feedback' },
+      { p: 'If you have difficulty using any part of this website, please contact the clinic and we will do our best to help and to improve the site.' },
+    ],
+  },
+  'cancellation-policy': {
+    title: 'Appointment Cancellation Policy',
+    seo: 'Appointment cancellation and rescheduling policy at DR ALLWYN DENTAL, Erode.',
+    updated: DRAFT_DATE,
+    body: [
+      { p: 'We understand that plans change. Letting us know early allows us to offer your time to another patient.' },
+      { h: 'Rescheduling or cancelling' },
+      { p: 'Please contact the clinic at least [notice period – e.g. 24 hours] before your appointment to cancel or reschedule.' },
+      { h: 'Late arrival' },
+      { p: 'If you arrive late, we will try to see you, but your appointment may need to be shortened or rescheduled so that other patients are not delayed.' },
+      { h: 'Missed appointments' },
+      { p: '[Clinic to specify its approach to repeated missed appointments, if any.]' },
+      { h: 'Clinic changes' },
+      { p: 'Occasionally the clinic may need to reschedule an appointment due to an emergency or unavoidable circumstance. We will contact you as early as possible.' },
+    ],
+  },
+};
