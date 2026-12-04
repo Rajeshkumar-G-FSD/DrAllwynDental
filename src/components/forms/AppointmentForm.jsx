@@ -6,7 +6,7 @@ import clinic, { branchWhatsApp, telHref } from '../../config/clinic.js';
 import { useLanguage } from '../../hooks/useLanguage.jsx';
 import { categories, treatmentsInCategory } from '../../data/treatments/index.js';
 import { dentalIssues } from '../../data/dentalIssues.js';
-import { submitAppointment } from '../../services/api.js';
+import { appointmentsEnabled, submitAppointment } from '../../services/api.js';
 import { trackEvent } from '../../services/analytics.js';
 import { formatDate, todayISO } from '../../utils/format.js';
 import { WhatsAppIcon } from '../ui/BrandIcons.jsx';
@@ -69,9 +69,13 @@ export default function AppointmentForm({ compact = false, prefill = {}, idPrefi
     const win = window.open(url, '_blank', 'noopener');
     if (!win) window.location.href = url; // popup blocked – open in the same tab
     trackEvent('whatsapp_appointment', { branch: branch.id, issue: data.issue });
-    if (clinic.appointmentApiUrl) {
-      const { company, ...payload } = data;
-      submitAppointment({ ...payload, branch: branch.name, channel: 'whatsapp', language: lang }).catch(() => {});
+    if (appointmentsEnabled()) {
+      // Also keep a record for the clinic (Firestore / API). WhatsApp is the
+      // patient-facing channel, so a storage failure does not block booking.
+      submitAppointment({
+        name: data.name.trim(), mobile: data.mobile.trim(), branchId: branch.id, branch: branch.name,
+        issue: data.issue, date: data.date, time: data.time, channel: 'whatsapp', language: lang,
+      }).catch((e) => console.warn('Appointment record not saved:', e?.message));
     }
     setSent({ url, branch });
   };

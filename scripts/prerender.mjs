@@ -38,6 +38,8 @@ for (const route of routes) {
   count += 1;
 }
 await writePage('/__not-found__', path.join(dist, '404.html'));
+// Admin panel shell (client-side auth) – not in the sitemap, disallowed in robots.txt.
+await writePage('/admin', path.join(dist, 'admin', 'index.html'));
 
 // sitemap.xml
 const today = new Date().toISOString().slice(0, 10);
@@ -53,6 +55,7 @@ await fs.writeFile(path.join(dist, 'sitemap.xml'), sitemap);
 const robots = `# DR ALLWYN DENTAL
 User-agent: *
 Allow: /
+Disallow: /admin
 
 Sitemap: ${siteConfig.siteUrl}/sitemap.xml
 `;

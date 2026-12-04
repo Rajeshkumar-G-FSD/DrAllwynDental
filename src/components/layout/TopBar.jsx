@@ -1,4 +1,4 @@
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, LockKeyhole, Mail, MapPin, Phone } from 'lucide-react';
 import clinic, { telHref } from '../../config/clinic.js';
 import { useLanguage } from '../../hooks/useLanguage.jsx';
 import { formatTime } from '../../utils/format.js';
@@ -37,6 +37,10 @@ export default function TopBar() {
         <div className="flex items-center gap-4">
           <SocialLinks size="sm" />
           <LanguageSwitcher compact className="hidden xl:inline-flex" />
+          <a href="/admin" className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-3 py-1 font-semibold text-white/90 transition hover:bg-white/20 hover:text-white" title="Admin panel">
+            <img src={clinic.logo.emblem} alt="" width="14" height="16" className="h-4 w-auto rounded-sm bg-white/90 p-px" />
+            <LockKeyhole className="h-3 w-3" aria-hidden="true" /> Admin
+          </a>
         </div>
       </div>
     </div>

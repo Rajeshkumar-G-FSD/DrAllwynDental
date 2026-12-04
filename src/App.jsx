@@ -1,4 +1,4 @@
-import { lazy } from 'react';
+import { Suspense, lazy } from 'react';
 import { Route, Routes } from 'react-router-dom';
 import { MotionConfig } from 'framer-motion';
 import MainLayout from './layouts/MainLayout.jsx';
@@ -21,6 +21,7 @@ const Contact = lazy(() => import('./pages/Contact.jsx'));
 const Faqs = lazy(() => import('./pages/Faqs.jsx'));
 const InfoPage = lazy(() => import('./pages/InfoPage.jsx'));
 const PolicyPage = lazy(() => import('./pages/policies/PolicyPage.jsx'));
+const Admin = lazy(() => import('./pages/admin/Admin.jsx'));
 const NotFound = lazy(() => import('./pages/NotFound.jsx'));
 
 export const INFO_PAGES = ['patient-information', 'first-visit', 'post-treatment-care', 'dental-emergency'];
@@ -31,6 +32,7 @@ export default function App() {
     <LanguageProvider>
       <MotionConfig reducedMotion="user">
         <Routes>
+          <Route path="admin" element={<Suspense fallback={null}><Admin /></Suspense>} />
           <Route element={<MainLayout />}>
             <Route index element={<Home />} />
             <Route path="about" element={<About />} />

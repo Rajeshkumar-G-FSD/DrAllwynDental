@@ -30,6 +30,9 @@ function staticPreview() {
 
 export default defineConfig({
   plugins: [react(), staticPreview()],
+  // Fixed ports so this project never clashes with other local Vite apps.
+  server: { host: '127.0.0.1', port: 5180, strictPort: true },
+  preview: { host: '127.0.0.1', port: 4180, strictPort: true },
   build: {
     target: 'es2019',
     cssCodeSplit: true,

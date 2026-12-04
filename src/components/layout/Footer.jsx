@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import { Clock, Mail, MapPin, Phone, LockKeyhole } from 'lucide-react';
 import clinic, { formatAddress, telHref } from '../../config/clinic.js';
 import { useLanguage } from '../../hooks/useLanguage.jsx';
 import { popularTreatments } from '../../data/treatments/index.js';
@@ -122,6 +122,11 @@ export default function Footer() {
             <li><Link to="/medical-disclaimer" className="hover:text-white">{t('footer.disclaimer')}</Link></li>
             <li><Link to="/cookie-policy" className="hover:text-white">{t('cookie.policy')}</Link></li>
             <li><Link to="/accessibility" className="hover:text-white">Accessibility</Link></li>
+            <li>
+              <a href="/admin" className="inline-flex items-center gap-1.5 hover:text-white" title="Admin panel">
+                <LockKeyhole className="h-3.5 w-3.5" aria-hidden="true" /> Admin
+              </a>
+            </li>
           </ul>
           {clinic.credit.show && (
             <p>

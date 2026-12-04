@@ -12,7 +12,7 @@ Every route is **prerendered to static HTML** at build time, so search engines c
 ```bash
 npm install
 cp .env.example .env        # then edit values
-npm run dev                 # http://localhost:5173
+npm run dev                 # http://localhost:5180
 npm run build               # production build + prerender → dist/
 npm run preview             # serve dist/ like Netlify/Vercel (clean URLs, real 404)
 ```
@@ -67,10 +67,37 @@ The site **does not invent clinic information**. Anything unconfirmed is hidden 
 | `VITE_GA4_ID` | Google Analytics 4 ID. Loads **only after cookie consent** |
 | `VITE_GOOGLE_SITE_VERIFICATION` | Search Console verification token |
 | `VITE_CAPTCHA_SITE_KEY` | Optional public captcha key (the backend verifies it) |
+| `VITE_FIREBASE_*` | Firebase web config. Appointment requests and contact enquiries are stored in Firestore (`appointments`, `enquiries`) |
 
 `VITE_*` values are public. Never put secrets in them.
 
 ## Appointment and contact backend
+
+### Firebase / Firestore (configured)
+1. Firebase console → **Build → Firestore Database → Create database** (production mode, region `asia-south1` Mumbai).
+2. Publish the rules in `firestore.rules`: paste them into Firestore → Rules, or run `npx firebase-tools deploy --only firestore:rules`.
+   The rules let the website **create** validated requests only. Nobody can read, change or delete them from the website.
+3. Read the requests in Firebase console → Firestore → `appointments` / `enquiries`.
+4. On Vercel or Netlify, add the same `VITE_FIREBASE_*` values as environment variables. `.env` is not committed.
+
+The SDK (Firestore Lite) loads only when a form is submitted. A custom `VITE_APPOINTMENT_API_URL` / `VITE_CONTACT_API_URL` takes priority over Firebase if it is set.
+
+### Admin panel (`/admin`)
+Staff sign in at **`/admin`**, using the "Admin" button with the logo in the top bar or the lock link in the footer. The panel has a sidebar with four sections:
+- **Overview**: live charts for bookings received, money collected, bookings and collections by branch, top dental problems, booking status, how patients booked (website, phone or walk-in) and payment modes. Filter by 7 days, 30 days, 90 days, 12 months or all time, and by branch.
+- **Appointments**: every booking. Filter by branch, status, date and payment, and search by name, mobile or problem. Change the status, record the bill and payment, add notes, call or WhatsApp the patient, add phone or walk-in bookings, and export to CSV.
+- **Payments**: fee, amount paid, balance, mode (cash, UPI, card, bank, insurance) and date for each patient. Shows totals for billed, collected and due, with filters by month, branch, status and mode, plus a CSV export.
+- **Enquiries**: contact-form messages with status tracking.
+
+**Creating an admin account** (Firebase console, about 2 minutes):
+1. **Authentication → Sign-in method**: enable **Email/Password**.
+2. **Authentication → Users → Add user**: enter the staff member's email and a strong password, then copy the **User UID**.
+3. **Firestore → Start collection** `admins` → **Document ID** = that UID → add a field `email` (string) → Save.
+4. Publish the latest `firestore.rules`.
+
+Signing in with an account that is not in `admins` shows "No admin access yet" with the UID to copy. To remove access, delete the `admins/<uid>` document or disable the user.
+
+### Custom endpoint
 
 `src/services/api.js` sends JSON to the configured endpoint:
 

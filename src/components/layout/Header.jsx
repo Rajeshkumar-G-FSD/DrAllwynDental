@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, CalendarCheck, ChevronDown, Menu, Phone, X } from 'lucide-react';
+import { ArrowRight, CalendarCheck, ChevronDown, LockKeyhole, Menu, Phone, X } from 'lucide-react';
 import clinic, { telHref } from '../../config/clinic.js';
 import { useLanguage } from '../../hooks/useLanguage.jsx';
 import useScrollPosition from '../../hooks/useScrollPosition.js';
@@ -170,6 +170,10 @@ function MobileMenu({ open, onClose, wide }) {
                   <Phone className="h-4 w-4" aria-hidden="true" /> {clinic.phonePrimary}
                 </a>
               )}
+              <a href="/admin" className="flex items-center justify-center gap-2 rounded-full py-2 text-sm font-semibold text-royal hover:bg-ice">
+                <img src={clinic.logo.emblem} alt="" width="16" height="18" className="h-[18px] w-auto" />
+                <LockKeyhole className="h-3.5 w-3.5" aria-hidden="true" /> Admin Panel
+              </a>
             </div>
           </motion.nav>
         </>
